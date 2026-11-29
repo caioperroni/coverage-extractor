@@ -1,5 +1,5 @@
 {
-  "name": "coverage-extractor",
+  "name": "@meueco/coverage-extractor",
   "version": "1.1.0",
   "description": "Extracts used parts of JS and CSS code from browser DevTools coverage JSON files",
   "main": "lib/index.js",
@@ -28,12 +28,15 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caioperroni/coverage-extractor.git"
+    "url": "git+https://github.com/meueco/coverage-extractor.git"
   },
   "bugs": {
-    "url": "https://github.com/caioperroni/coverage-extractor/issues"
+    "url": "https://github.com/meueco/coverage-extractor/issues"
   },
-  "homepage": "https://github.com/caioperroni/coverage-extractor#readme",
+  "homepage": "https://github.com/meueco/coverage-extractor#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=18"
   }

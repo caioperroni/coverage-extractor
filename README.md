@@ -19,13 +19,13 @@ Those FILES can be download after running some **coverage** [web development too
 
 ```sh
 # run without installing
-npx coverage-extractor ./coverage.json
+npx @meueco/coverage-extractor ./coverage.json
 
 # or install globally as a CLI
-npm install -g coverage-extractor
+npm install -g @meueco/coverage-extractor
 
 # or add to a project to use the API
-npm install --save-dev coverage-extractor
+npm install --save-dev @meueco/coverage-extractor
 ```
 
 <br>
@@ -58,7 +58,7 @@ Output files are written to `css/`, `js/` and `mixed/` subfolders. `mixed` holds
 ### API
 
 ```js
-const { extract, extractCoverage } = require("coverage-extractor");
+const { extract, extractCoverage } = require("@meueco/coverage-extractor");
 
 // Write files to disk: accepts a JSON file path or an already parsed coverage array
 const writtenFiles = extract("./coverage.json", "output");
@@ -197,25 +197,25 @@ The result **js**, **css** and **mixed** files of extraction. Genereted by runni
 1. [**sample_onload**](./sample/outputs/sample_onload/)
 
    ```sh
-   npx coverage-extractor ./sample/inputs/sample_onload.json sample/outputs/sample_onload
+   npx @meueco/coverage-extractor ./sample/inputs/sample_onload.json sample/outputs/sample_onload
    ```
 
 2. [**sample_onclick_doc**](./sample/outputs/sample_onclick_doc/)
 
    ```sh
-   npx coverage-extractor ./sample/inputs/sample_onclick_doc.json sample/outputs/sample_onclick_doc
+   npx @meueco/coverage-extractor ./sample/inputs/sample_onclick_doc.json sample/outputs/sample_onclick_doc
    ```
 
 3. [**sample_onclick_js**](./sample/outputs/sample_onclick_js/)
 
    ```sh
-   npx coverage-extractor ./sample/inputs/sample_onclick_js.json sample/outputs/sample_onclick_js
+   npx @meueco/coverage-extractor ./sample/inputs/sample_onclick_js.json sample/outputs/sample_onclick_js
    ```
 
 4. [**sample_onclick_both**](./sample/outputs/sample_onclick_both/)
 
    ```sh
-   npx coverage-extractor ./sample/inputs/sample_onclick_both.json sample/outputs/sample_onclick_both
+   npx @meueco/coverage-extractor ./sample/inputs/sample_onclick_both.json sample/outputs/sample_onclick_both
    ```
 
 </details>
