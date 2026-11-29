@@ -1,0 +1,40 @@
+{
+  "name": "coverage-extractor",
+  "version": "1.1.0",
+  "description": "Extracts used parts of JS and CSS code from browser DevTools coverage JSON files",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "bin": {
+    "coverage-extractor": "bin/coverage-extractor.js"
+  },
+  "files": [
+    "bin/",
+    "lib/"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "coverage",
+    "devtools",
+    "unused-code",
+    "css",
+    "javascript",
+    "chrome",
+    "edge",
+    "extract"
+  ],
+  "author": "perroni♻tech (https://perroni.tech)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caioperroni/coverage-extractor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/caioperroni/coverage-extractor/issues"
+  },
+  "homepage": "https://github.com/caioperroni/coverage-extractor#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
