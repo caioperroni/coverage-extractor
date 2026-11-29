@@ -11,30 +11,64 @@ Those FILES can be download after running some **coverage** [web development too
 
 ## REQUIREMENT
 
-- [Node.js](https://nodejs.org/) to run `extract.js`
+- [Node.js](https://nodejs.org/) 18 or newer
+
+<br>
+
+## INSTALL
+
+```sh
+# run without installing
+npx coverage-extractor ./coverage.json
+
+# or install globally as a CLI
+npm install -g coverage-extractor
+
+# or add to a project to use the API
+npm install --save-dev coverage-extractor
+```
 
 <br>
 
 ## USAGE
 
+### CLI
+
 ```sh
-node extract.js [1*] [2]
+coverage-extractor [1*] [2]
 ```
 
-<br>
+From a clone of this repository, `node extract.js [1*] [2]` still works.
 
-## PARAMETERS
+### PARAMETERS
 
-1. INPUT FULL PATH + FILE NAME
+1. INPUT PATH
 
    - Required
-   - JSON coverage file complete path
+   - Coverage JSON file path, absolute or relative to the current directory
 
-2. OUTPUT RELATIVE PATH
+2. OUTPUT PATH
 
    - Optional
-   - Path + name of the folder that will be created **from root** to write the output files
+   - Folder to write the output files to (created if missing), absolute or relative to the current directory
    - Defaults to `output`
+
+Output files are written to `css/`, `js/` and `mixed/` subfolders. `mixed` holds HTML documents, with their inline `<style>` and `<script>` code.
+
+### API
+
+```js
+const { extract, extractCoverage } = require("coverage-extractor");
+
+// Write files to disk: accepts a JSON file path or an already parsed coverage array
+const writtenFiles = extract("./coverage.json", "output");
+
+// Or keep everything in memory
+const files = extractCoverage(require("./coverage.json"));
+// => [{ url, folder: "css" | "js" | "mixed", fileName, path, code }, ...]
+```
+
+TypeScript types are included.
 
 <br>
 
@@ -163,25 +197,25 @@ The result **js**, **css** and **mixed** files of extraction. Genereted by runni
 1. [**sample_onload**](./sample/outputs/sample_onload/)
 
    ```sh
-   node extract.js ./sample/inputs/sample_onload.json sample/outputs/sample_onload
+   npx coverage-extractor ./sample/inputs/sample_onload.json sample/outputs/sample_onload
    ```
 
 2. [**sample_onclick_doc**](./sample/outputs/sample_onclick_doc/)
 
    ```sh
-   node extract.js ./sample/inputs/sample_onclick_doc.json sample/outputs/sample_onclick_doc
+   npx coverage-extractor ./sample/inputs/sample_onclick_doc.json sample/outputs/sample_onclick_doc
    ```
 
 3. [**sample_onclick_js**](./sample/outputs/sample_onclick_js/)
 
    ```sh
-   node extract.js ./sample/inputs/sample_onclick_js.json sample/outputs/sample_onclick_js
+   npx coverage-extractor ./sample/inputs/sample_onclick_js.json sample/outputs/sample_onclick_js
    ```
 
 4. [**sample_onclick_both**](./sample/outputs/sample_onclick_both/)
 
    ```sh
-   node extract.js ./sample/inputs/sample_onclick_both.json sample/outputs/sample_onclick_both
+   npx coverage-extractor ./sample/inputs/sample_onclick_both.json sample/outputs/sample_onclick_both
    ```
 
 </details>
